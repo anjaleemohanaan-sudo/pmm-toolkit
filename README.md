@@ -1,6 +1,6 @@
 # PMM Toolkit
 
-**A free, browser-based go-to-market workspace for product marketers.** Nineteen connected tools take you from picking a beachhead segment to launching and pricing: segment selection, ICP scoring, customer journeys, funnel planning, SWOT, competitor analysis, positioning, messaging, brand marketing plan, brand checklist, sales pitch, battlecards, sales plan, roadmap, launch planning, launch comms, pricing research and SaaS metrics.
+**A free, browser-based go-to-market workspace for product marketers.** Seventeen connected tools take you from picking a beachhead segment to launching and pricing: segment selection, ICP scoring, customer journeys, funnel planning, SWOT, competitor analysis, positioning, messaging, sales pitch, battlecards, sales plan, roadmap, launch planning, launch comms, pricing research and SaaS metrics.
 
 Every tool opens with a worked example, shows a live output as you type, and exports to Markdown or PDF.
 
@@ -35,8 +35,6 @@ Product marketing frameworks usually live in scattered slide templates and sprea
 | **Competitor analysis** | Landscape table, a capability matrix with coverage scores, a 2×2 positioning map, and head-to-head counterpoints. |
 | **Positioning canvas** | April Dunford’s five components, a draft positioning statement and a market-category strategy (head-to-head, big fish in a small pond, or creating a new game). It can optionally draft the canvas with Claude. *Based on* Obviously Awesome. |
 | **Messaging house** | Value proposition, three pillars with proof points, and a lead message for each persona. |
-| **Brand marketing plan** | A year of brand work across the seven areas a brand marketer owns (strategy, identity, campaigns, governance, reputation, employer brand, measurement), shown as a quarterly board with a one-click starter task list. A brand-health scorecard tracks each metric against a straight-line path to target and flags it on track, behind or off track. A coverage view shows any area with no work planned. |
-| **Brand checklist** | Brand profile (purpose, personality, voice, colours, fonts) with an automatic WCAG contrast check for every brand colour, plus a 36-item checklist from foundations to measurement, with owners, notes and progress by section. |
 | **Product portfolio** | Classifies each product by how it’s bought and places it on the product life cycle, with marketing focus by stage. |
 
 ### Sales
@@ -71,9 +69,9 @@ Product marketing frameworks usually live in scattered slide templates and sprea
 |---|---|
 | ![Customer journey](docs/journey.png) | ![Launch planner](docs/launch.png) |
 
-| Brand marketing plan | Brand checklist |
-|---|---|
-| ![Brand marketing plan](docs/brandplan.png) | ![Brand checklist](docs/brand.png) |
+## Sister project
+
+Brand work (brand platform, logo, palette, voice, campaigns, governance, PR and brand health) lives in **[Brand Studio](https://github.com/anjaleemohanaan-sudo/brand-studio)**.
 
 ## Product decisions
 
@@ -102,7 +100,7 @@ npm start          # serves the folder at http://localhost:3000
 npm test
 ```
 
-The 22 tests cover the calculations and generators: positioning grammar, launch tiers and dates, ICP and beachhead weighting, funnel back-planning and leak detection, Van Westendorp intersections, SaaS metrics, WCAG colour contrast, brand-health status, pitch and email drafting, and every Markdown export.
+The 18 tests cover the calculations and generators: positioning grammar, launch tiers and dates, ICP and beachhead weighting, funnel back-planning and leak detection, Van Westendorp intersections, SaaS metrics, pitch and email drafting, and every Markdown export.
 
 ## Deploy your own copy (free)
 
@@ -124,7 +122,7 @@ The 22 tests cover the calculations and generators: positioning grammar, launch 
 index.html            app shell
 css/style.css         styles, including print and mobile layouts
 js/core.js            positioning, messaging, launch, battlecard, ICP, pricing and metrics logic (pure functions)
-js/gtm.js             beachhead, SWOT, brand, brand plan, competitors, portfolio, roadmap, funnel, journey, pitch, comms and sales plan logic
+js/gtm.js             beachhead, SWOT, competitors, portfolio, roadmap, funnel, journey, pitch, comms and sales plan logic
 js/ui.js              shared state, form helpers and a small Markdown renderer
 js/tools/*.js         one file per tool group: forms and live previews
 js/app.js             navigation, events, save/load, optional Claude drafting

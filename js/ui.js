@@ -40,7 +40,6 @@
     GROUPS: [
       ['Market & customers', ['beachhead', 'icp', 'journey', 'funnel']],
       ['Strategy & positioning', ['swot', 'competitors', 'positioning', 'messaging', 'portfolio']],
-      ['Brand', ['brandplan', 'brand']],
       ['Sales', ['pitch', 'battlecard', 'salesplan']],
       ['Plan & launch', ['roadmap', 'launch', 'comms']],
       ['Pricing & metrics', ['pricing', 'metrics']],
