@@ -325,11 +325,161 @@
     ].join('\n');
   }
 
+  // ================================================================== Brand
+  const BRAND_STATUS = ['To do', 'In progress', 'Done', 'N/A'];
+  const BRAND_SECTIONS = [
+    { id: 'foundations', name: 'Foundations', items: [
+      ['purpose', 'Purpose: why the company exists beyond making money'],
+      ['mission', 'Mission and vision written down and agreed by leadership'],
+      ['values', '3–5 values, each with what it looks like in practice'],
+      ['positioning', 'Positioning agreed (see the Positioning canvas)'],
+      ['personality', 'Brand personality described in 3–5 traits'],
+      ['name', 'Name and tagline checked for meaning in every target market and language'],
+    ] },
+    { id: 'voice', name: 'Voice and messaging', items: [
+      ['voice', 'Voice principles with “we are / we are not” examples'],
+      ['tone', 'Tone guidance by situation: marketing, support, errors, bad news'],
+      ['messaging', 'Messaging house agreed (see the Messaging house)'],
+      ['boilerplate', 'Company descriptions at 25, 50 and 100 words'],
+      ['wordlist', 'Word list: preferred terms, terms to avoid, product name spelling and capitalisation'],
+    ] },
+    { id: 'visual', name: 'Visual identity', items: [
+      ['logo', 'Logo files: primary, secondary, icon/favicon, one-colour and reversed'],
+      ['logorules', 'Logo rules: clear space, minimum size and examples of misuse'],
+      ['colour', 'Colour palette with HEX, RGB and CMYK values'],
+      ['contrast', 'Text colours pass WCAG AA contrast (checked in this tool)'],
+      ['type', 'Fonts for headings and body, licensed for web and desktop, with fallbacks'],
+      ['imagery', 'Photography and illustration style, with examples'],
+      ['icons', 'Icon style and chart colours defined'],
+    ] },
+    { id: 'assets', name: 'Assets and templates', items: [
+      ['guidelines', 'Brand guidelines published in one place everyone can find'],
+      ['library', 'Shared asset library with current files only; old versions removed'],
+      ['templates', 'Templates: slide deck, documents, email signature, social posts'],
+      ['product', 'Product UI uses the same colours, type and voice'],
+    ] },
+    { id: 'touchpoints', name: 'Touchpoint audit', items: [
+      ['web', 'Website and landing pages'],
+      ['social', 'Social profiles: handles, bios, profile images and banners'],
+      ['sales', 'Sales materials: deck, one-pagers, proposals, battlecards'],
+      ['inproduct', 'Product: onboarding, emails, in-app copy and error messages'],
+      ['support', 'Support: help centre, saved replies and status page'],
+      ['people', 'Careers page, events, merchandise and office'],
+    ] },
+    { id: 'governance', name: 'Legal and governance', items: [
+      ['trademark', 'Trademark searched and registered in key markets'],
+      ['domains', 'Domains and social handles secured, including common misspellings'],
+      ['owner', 'Brand owner named, with an approval process for new assets'],
+      ['presskit', 'Press and partner kit with usage rules'],
+      ['review', 'Review cadence set (e.g. yearly) and a channel for brand questions'],
+    ] },
+    { id: 'measure', name: 'Measurement', items: [
+      ['awareness', 'Baseline brand awareness (aided and unaided recall survey)'],
+      ['search', 'Branded search volume and direct traffic tracked monthly'],
+      ['sov', 'Share of voice against competitors'],
+      ['perception', 'Customers describe you the way your positioning does (check interviews and reviews)'],
+    ] },
+  ];
+  const BRAND_ITEMS = BRAND_SECTIONS.flatMap((s) => s.items.map(([id, text]) => ({ id, text, section: s.id })));
+
+  function brandProgress(b) {
+    const st = (id) => ((b.items || {})[id] || {}).status || 'To do';
+    const calc = (items) => {
+      const applicable = items.filter((i) => st(i.id) !== 'N/A');
+      const done = applicable.filter((i) => st(i.id) === 'Done').length;
+      const doing = applicable.filter((i) => st(i.id) === 'In progress').length;
+      return { done, doing, total: applicable.length, pct: applicable.length ? Math.round((done / applicable.length) * 100) : 0 };
+    };
+    return {
+      overall: calc(BRAND_ITEMS),
+      sections: BRAND_SECTIONS.map((s) => ({ id: s.id, name: s.name, ...calc(BRAND_ITEMS.filter((i) => i.section === s.id)) })),
+    };
+  }
+
+  // WCAG 2.x contrast ratio between two hex colours.
+  function hexToRgb(hex) {
+    let h = String(hex || '').trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3}$/i.test(h)) h = h.split('').map((c) => c + c).join('');
+    if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  }
+  function luminance(rgb) {
+    const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrastRatio(a, b) {
+    const x = hexToRgb(a), y = hexToRgb(b);
+    if (!x || !y) return NaN;
+    const [hi, lo] = [luminance(x), luminance(y)].sort((m, n) => n - m);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  // AA: 4.5 for body text, 3 for large text (18pt+, or 14pt+ bold).
+  const contrastGrade = (r) => (!Number.isFinite(r) ? 'n/a' : r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large text only' : 'Fail');
+
+  function brandMarkdown(b, S) {
+    const pr = brandProgress(b);
+    const out = [`# Brand checklist: ${b.name || 'Untitled'}`, '', `**Progress:** ${pr.overall.done} of ${pr.overall.total} done (${pr.overall.pct}%)`, '',
+      '## Brand profile', '', `- **Purpose:** ${b.purpose || ''}`, `- **Tagline:** ${b.tagline || ''}`,
+      `- **Personality:** ${lines(b.personality).join(', ')}`, `- **Fonts:** headings ${b.headingFont || '—'}; body ${b.bodyFont || '—'}`];
+    if (S && S.positioning) out.push(`- **Positioning:** ${P.positioningStatement(S.positioning)}`);
+    out.push('', '### Voice', '', '| We are | We are not |', '|---|---|');
+    const are = lines(b.weAre), not = lines(b.weAreNot);
+    for (let i = 0; i < Math.max(are.length, not.length); i++) out.push(`| ${cell(are[i] || '')} | ${cell(not[i] || '')} |`);
+    out.push('', '### Colours', '', '| Colour | HEX | Use | Contrast on white | Contrast on black |', '|---|---|---|---|---|');
+    (b.colors || []).forEach((c) => {
+      const w = contrastRatio(c.hex, '#ffffff'), k = contrastRatio(c.hex, '#000000');
+      out.push(`| ${cell(c.name)} | ${c.hex} | ${cell(c.use)} | ${Number.isFinite(w) ? `${round(w, 2)}:1 ${contrastGrade(w)}` : 'n/a'} | ${Number.isFinite(k) ? `${round(k, 2)}:1 ${contrastGrade(k)}` : 'n/a'} |`);
+    });
+    BRAND_SECTIONS.forEach((s) => {
+      const sp = pr.sections.find((x) => x.id === s.id);
+      out.push('', `## ${s.name} (${sp.done}/${sp.total})`, '', '| Status | Item | Owner | Notes |', '|---|---|---|---|');
+      s.items.forEach(([id, text]) => {
+        const it = (b.items || {})[id] || {};
+        const icon = { Done: '✅', 'In progress': '🟡', 'N/A': '➖' }[it.status] || '⬜';
+        out.push(`| ${icon} ${it.status || 'To do'} | ${cell(text)} | ${cell(it.owner)} | ${cell(it.note)} |`);
+      });
+    });
+    return out.join('\n') + '\n';
+  }
+  function brandExample() {
+    const done = (owner, note = '') => ({ status: 'Done', owner, note });
+    const doing = (owner, note = '') => ({ status: 'In progress', owner, note });
+    const todo = (owner = '', note = '') => ({ status: 'To do', owner, note });
+    return {
+      name: 'Tallyboard',
+      purpose: 'Help agencies make money on every project.',
+      tagline: 'Know your margin while it still matters.',
+      personality: 'Straight-talking\nPractical\nCalm under pressure\nOn the agency’s side',
+      weAre: 'Plain-spoken\nConfident with numbers\nWarm\nSpecific',
+      weAreNot: 'Jargon-heavy\nSmug or preachy\nOver-familiar\nVague',
+      headingFont: 'Fraunces (serif)', bodyFont: 'Inter (sans-serif)',
+      colors: [
+        { name: 'Deep teal', hex: '#1F5F5B', use: 'Primary: buttons, links, headings' },
+        { name: 'Ink', hex: '#1D2330', use: 'Body text, dark backgrounds' },
+        { name: 'Coral', hex: '#E07A5F', use: 'Accent: highlights, charts' },
+        { name: 'Sand', hex: '#F6F4EF', use: 'Page backgrounds' },
+      ],
+      items: {
+        purpose: done('CEO'), mission: done('CEO'), values: doing('People lead', 'Draft shared with leadership'),
+        positioning: done('PMM'), personality: done('PMM'), name: todo('PMM', 'Check Irish and German meanings before the UK/DE push'),
+        voice: done('Content lead'), tone: doing('Content lead', 'Support and error states still to do'), messaging: done('PMM'),
+        boilerplate: doing('PMM', '25 and 50 words done'), wordlist: todo('Content lead'),
+        logo: done('Design'), logorules: done('Design'), colour: done('Design'), contrast: doing('Design', 'Coral fails on white for body text'),
+        type: done('Design'), imagery: todo('Design'), icons: todo('Design'),
+        guidelines: doing('Design', 'Draft in Notion'), library: todo('Design'), templates: doing('PMM', 'Deck done; social templates next'), product: todo('Product design'),
+        web: done('Web'), social: doing('Social', 'LinkedIn banner outdated'), sales: doing('PMM'), inproduct: todo('Product'), support: todo('Support'), people: { status: 'N/A', owner: '', note: 'No office or merch yet' },
+        trademark: doing('Legal', 'EU filing submitted'), domains: done('Ops'), owner: done('Head of Marketing'), presskit: todo('Comms'), review: todo('Head of Marketing'),
+        awareness: todo('Marketing'), search: done('Growth'), sov: todo('PMM'), perception: doing('PMM', 'Tagging review sites quarterly'),
+      },
+    };
+  }
+
   // ============================================================ Example data
   function exampleExtra(today) {
     const base = today || new Date().toISOString().slice(0, 10);
     const year = +base.slice(0, 4) + 1;
     return {
+      brand: brandExample(),
       beachhead: {
         weights: { pain: 5, wtp: 4, growth: 3, access: 4, expand: 3, proof: 3 },
         segments: [
@@ -506,6 +656,7 @@
     PITCH_STEPS, pitchFromState, pitchMarkdown,
     READINESS_STATUS, productUpdateEmail, countdownEmail, commsMarkdown,
     salesPlanMarkdown,
+    BRAND_STATUS, BRAND_SECTIONS, BRAND_ITEMS, brandProgress, contrastRatio, contrastGrade, brandMarkdown,
     exampleExtra,
   };
 });

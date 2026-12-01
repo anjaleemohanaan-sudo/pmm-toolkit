@@ -81,3 +81,24 @@ test('every new Markdown export renders from the example state', () => {
   assert.match(P.launchMarkdown(s.launch), /## Team readiness/);
   assert.match(P.positioningMarkdown(s.positioning), /Big fish, small pond/);
 });
+
+test('WCAG contrast ratio and grades', () => {
+  assert.equal(P.round(P.contrastRatio('#000000', '#ffffff'), 2), 21);
+  assert.equal(P.round(P.contrastRatio('#fff', '#ffffff'), 2), 1);
+  assert.equal(P.round(P.contrastRatio('#767676', '#ffffff'), 2), 4.54); // the classic AA-passing grey
+  assert.equal(P.contrastGrade(4.54), 'AA');
+  assert.equal(P.contrastGrade(3.2), 'Large text only');
+  assert.equal(P.contrastGrade(2), 'Fail');
+  assert.ok(Number.isNaN(P.contrastRatio('teal', '#fff')));
+});
+
+test('brand progress ignores N/A items', () => {
+  const items = Object.fromEntries(P.BRAND_ITEMS.map((i) => [i.id, { status: 'N/A' }]));
+  items.purpose = { status: 'Done' };
+  items.mission = { status: 'To do' };
+  const pr = P.brandProgress({ items });
+  assert.deepEqual([pr.overall.done, pr.overall.total, pr.overall.pct], [1, 2, 50]);
+  const ex = P.brandMarkdown(P.exampleExtra('2027-01-01').brand, state());
+  assert.match(ex, /^# Brand checklist: Tallyboard/);
+  assert.doesNotMatch(ex, /undefined|NaN/);
+});
