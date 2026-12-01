@@ -1,7 +1,7 @@
 {
   "name": "pmm-toolkit",
   "version": "1.0.0",
-  "description": "Free, browser-based toolkit for product marketers: positioning, messaging, launch planning, battlecards, ICP scoring, pricing research and SaaS metrics.",
+  "description": "Free, browser-based go-to-market toolkit for product marketers: beachhead segment, ICP, journey map, funnel, SWOT, competitor analysis, positioning, messaging, sales pitch, battlecards, sales plan, roadmap, launch planning and comms, pricing research and SaaS metrics.",
   "private": true,
   "license": "MIT",
   "scripts": {

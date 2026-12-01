@@ -1,6 +1,8 @@
 # PMM Toolkit
 
-**A free, browser-based workspace for product marketers.** Seven tools that take you from strategy to launch: positioning, messaging, launch planning, competitive battlecards, ICP scoring, pricing research and SaaS unit economics. Every tool exports to Markdown, so the output drops straight into Notion, Confluence, Google Docs or a slide.
+**A free, browser-based go-to-market workspace for product marketers.** Seventeen connected tools take you from picking a beachhead segment to launching and pricing: segment selection, ICP scoring, customer journeys, funnel planning, SWOT, competitor analysis, positioning, messaging, sales pitch, battlecards, sales plan, roadmap, launch planning, launch comms, pricing research and SaaS metrics.
+
+Every tool opens with a worked example, shows a live output as you type, and exports to Markdown or PDF.
 
 **[Try it live →](https://anjaleemohanaan-sudo.github.io/pmm-toolkit/)**
 
@@ -8,36 +10,73 @@
 
 ## Why I built this
 
-Product marketing frameworks usually live in scattered slide templates and spreadsheets. Most of them are blank pages, and very few show you the finished output as you work. I wanted one place that:
+Product marketing frameworks usually live in scattered slide templates and spreadsheets. Most are blank pages, they don’t talk to each other, and few show what “good” looks like. I wanted one place that:
 
-- turns each framework into a guided form with a **live, shareable output**
-- opens on a **worked example**, a fictional agency SaaS product called *Tallyboard*, so you can see what “good” looks like before starting
-- does the **maths** that PMMs often do by hand: launch tiering, weighted ICP scores, Van Westendorp curves, LTV:CAC and payback
+- turns the frameworks I use most into **guided forms with live, shareable outputs**
+- **connects the work**: the sales pitch is drafted from your positioning, messaging and battlecard; the sales plan pulls in your beachhead segment, ICP, personas, competitors and funnel targets; the launch countdown email pulls team status from the launch planner
+- opens on a **worked example**, a fictional agency SaaS product called *Tallyboard*, so every tool shows a finished answer before you start
+- does the **maths** PMMs often do by hand: segment and account scoring, funnel back-planning, launch tiering, Van Westendorp curves, LTV:CAC and payback
 - keeps everything **private**: no account, no backend, and data stays in your browser
 
 ## The tools
 
-| # | Tool | What it does |
-|---|---|---|
-| 1 | **Positioning canvas** | April Dunford’s five components (alternatives → unique attributes → value → best-fit customers → market category). Writes a draft positioning statement as you type. Optional: draft the canvas with Claude from a product description. |
-| 2 | **Messaging house** | Value proposition, three pillars with proof points, and the lead message for each persona. |
-| 3 | **Launch tier planner** | Six weighted questions tier the launch (Tier 1, 2 or 3), then generate a dated checklist sized to that tier, from T−56 days to the T+30 retrospective. Tick tasks off as you go. |
-| 4 | **Battlecard builder** | Why we win, where they’re strong, when they win, landmine questions and objection handling, laid out as a one-page card for Sales. |
-| 5 | **ICP account scorer** | Weighted fit criteria, accounts rated against them, and a ranked list split into A/B/C tiers for ABM. |
-| 6 | **Pricing research** | Van Westendorp price sensitivity: paste survey responses and get the acceptable price range, optimal price point and indifference point, with a chart. |
-| 7 | **SaaS metrics** | CAC, LTV, LTV:CAC, CAC payback, NRR, GRR and annualised churn, each with a benchmark rating. |
-
-| Launch tiering | Van Westendorp pricing |
+### Market & customers
+| Tool | What it does |
 |---|---|
-| ![Launch planner](docs/launch.png) | ![Pricing research](docs/pricing.png) |
+| **Beachhead segment** | Score candidate segments on burning pain, willingness to pay, growth, ease of access, expansion path and existing proof. Then write the Early Customer Profile and track desirability, feasibility and viability. *Based on Maja Voje’s* Go-To-Market Strategist. |
+| **ICP account scorer** | Weighted fit criteria, accounts rated against them, and a ranked A/B/C list for ABM. |
+| **Customer journey map** | Stages × goals, actions, touchpoints, thoughts, pain points, opportunities and owners, with an emotion curve. |
+| **Funnel builder** | Works backwards from a revenue target and deal size to the volume needed at each stage, then compares it with actuals to find the biggest leak. |
+
+### Strategy & positioning
+| Tool | What it does |
+|---|---|
+| **SWOT analysis** | The classic grid, plus a TOWS matrix that turns it into SO / WO / ST / WT strategy options. |
+| **Competitor analysis** | Landscape table, a capability matrix with coverage scores, a 2×2 positioning map, and head-to-head counterpoints. |
+| **Positioning canvas** | April Dunford’s five components, a draft positioning statement and a market-category strategy (head-to-head, big fish in a small pond, or creating a new game). It can optionally draft the canvas with Claude. *Based on* Obviously Awesome. |
+| **Messaging house** | Value proposition, three pillars with proof points, and a lead message for each persona. |
+| **Product portfolio** | Classifies each product by how it’s bought and places it on the product life cycle, with marketing focus by stage. |
+
+### Sales
+| Tool | What it does |
+|---|---|
+| **Sales pitch** | April Dunford’s pitch structure. The setup covers insight, alternatives and trade-offs, and the perfect world. The follow-through covers introduction, differentiated value, proof, objections and the ask. It drafts itself from your positioning, messaging and battlecard. *Based on* Sales Pitch. |
+| **Battlecard builder** | A one-page card: why we win, where they’re strong, when they win, landmine questions and objection handling. |
+| **Sales plan** | Mission, team, target market, positioning, competitors, marketing support, prospecting, action plan, goals and budget. Pulls from six other tools. |
+
+### Plan & launch
+| Tool | What it does |
+|---|---|
+| **Product roadmap** | A twelve-month, quarter-by-quarter Gantt by team, with status. |
+| **Launch planner** | Six weighted questions tier the launch (1, 2 or 3) and generate a dated checklist. It also tracks team readiness (red/amber/green) and a social and PR schedule. |
+| **Launch comms** | Generates two internal emails: a product update (what it is, why it matters, how it works, who gets it) and a launch countdown with status by team. |
+
+### Pricing & metrics
+| Tool | What it does |
+|---|---|
+| **Pricing research** | Van Westendorp price sensitivity: acceptable range, optimal price point and indifference point, with a chart. |
+| **SaaS metrics** | CAC, LTV, LTV:CAC, payback, NRR, GRR and annualised churn, each with a benchmark rating. |
+
+| Beachhead segment (Maja Voje) | Sales pitch (April Dunford) |
+|---|---|
+| ![Beachhead segment](docs/beachhead.png) | ![Sales pitch](docs/pitch.png) |
+
+| Funnel builder | Competitor analysis |
+|---|---|
+| ![Funnel builder](docs/funnel.png) | ![Competitor analysis](docs/competitors.png) |
+
+| Customer journey map | Launch planner |
+|---|---|
+| ![Customer journey](docs/journey.png) | ![Launch planner](docs/launch.png) |
 
 ## Product decisions
 
-- **Example first, blank second.** An empty framework is intimidating, so every tool opens with a realistic example. “Reset to example” brings it back at any time.
-- **Opinionated, but transparent.** The launch tier thresholds, ICP grades and metric benchmarks are visible in the UI and easy to change in `js/core.js`. They are rules of thumb, not laws.
-- **AI as a first draft, not the answer.** Claude can fill the positioning canvas from a short description, but the output lands in editable fields and the app says plainly that it’s a starting point. It uses your own API key, stored only in your browser.
-- **Markdown out.** PMM work ends up in docs, decks and wikis, so every tool exports clean Markdown, prints to PDF, and the whole workspace saves and loads as JSON.
-- **No build step, no dependencies.** It’s plain HTML, CSS and JavaScript, so it is easy to fork, audit and host for free.
+- **Start narrow.** The toolkit begins with the beachhead segment, not the positioning canvas, because who you sell to first shapes everything else.
+- **Example first, blank second.** An empty framework is intimidating, so every tool opens with a realistic example. “Reset to example” brings it back.
+- **One source of truth.** Information entered once (positioning, personas, competitors, launch status) flows into the pitch, sales plan and emails instead of being retyped.
+- **Opinionated, but transparent.** Thresholds and benchmarks (launch tiers, ICP grades, metric ratings) are visible in the UI and easy to change in the code. They’re rules of thumb, not laws.
+- **AI as a first draft, not the answer.** Claude can draft the positioning canvas from a short description, using your own API key stored only in your browser. The output lands in editable fields.
+- **No build step, no dependencies.** It’s plain HTML, CSS and JavaScript, so it’s easy to fork, audit and host for free.
 
 ## Run it
 
@@ -51,48 +90,53 @@ cd pmm-toolkit
 npm start          # serves the folder at http://localhost:3000
 ```
 
-You can also open `index.html` directly, but some browsers don’t keep saved work for files opened that way.
-
-**Tests** (Node 18+, no installs needed):
+**Tests** (Node 18+, nothing to install):
 
 ```bash
 npm test
 ```
 
-The tests cover the calculations: positioning statement grammar, tier thresholds, launch dates, ICP weighting, CSV parsing, Van Westendorp intersections, SaaS metrics and every Markdown export.
+The 18 tests cover the calculations and generators: positioning grammar, launch tiers and dates, ICP and beachhead weighting, funnel back-planning and leak detection, Van Westendorp intersections, SaaS metrics, pitch and email drafting, and every Markdown export.
 
 ## Deploy your own copy (free)
 
 1. Fork this repo.
 2. In **Settings → Pages**, set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Your copy will be live at `https://<your-username>.github.io/pmm-toolkit/` in a minute or two.
+3. Your copy will be live at `https://<your-username>.github.io/pmm-toolkit/`.
 
 ## Templates
 
-The [`templates/`](templates) folder has interview guides and a retrospective format that pair with the tools:
+[`templates/`](templates) has interview guides and a retrospective format that pair with the tools:
 
-- [Win/loss interview guide](templates/win-loss-interview-guide.md): feeds the battlecard
-- [Customer discovery interview guide](templates/customer-discovery-interview.md): feeds positioning and messaging
+- [Win/loss interview guide](templates/win-loss-interview-guide.md): feeds the battlecard and competitor analysis
+- [Customer discovery interview guide](templates/customer-discovery-interview.md): feeds the beachhead segment, positioning and journey map
 - [Launch retrospective](templates/launch-retrospective.md): closes the loop on the launch planner
 
 ## How it’s built
 
 ```
-index.html          app shell
-css/style.css       styles, including print and mobile layouts
-js/core.js          all frameworks and calculations as pure functions (shared by the browser and the tests)
-js/app.js           UI: forms, live previews, export, save/load, optional Claude drafting
-tests/              Node test runner tests for core.js
-templates/          Markdown templates
+index.html            app shell
+css/style.css         styles, including print and mobile layouts
+js/core.js            positioning, messaging, launch, battlecard, ICP, pricing and metrics logic (pure functions)
+js/gtm.js             beachhead, SWOT, competitors, portfolio, roadmap, funnel, journey, pitch, comms and sales plan logic
+js/ui.js              shared state, form helpers and a small Markdown renderer
+js/tools/*.js         one file per tool group: forms and live previews
+js/app.js             navigation, events, save/load, optional Claude drafting
+tests/                Node test runner tests for core.js and gtm.js
+templates/            Markdown templates
 ```
 
-## Roadmap ideas
+## Credits
 
-- Persona builder and buying-committee map
-- Win/loss tagging that feeds battlecards automatically
-- Message testing scorecard
-- Export straight to Google Docs or Notion
+Frameworks are summarised in my own words and credited to their authors:
+
+- **April Dunford**, *Obviously Awesome* (2019) and *Sales Pitch* (2023): positioning components, market-category strategies and the sales pitch structure
+- **Maja Voje**, *Go-To-Market Strategist* (2023): beachhead segment selection and the Early Customer Profile
+- **Peter van Westendorp**: the price sensitivity meter
+- SWOT/TOWS, the product life cycle and product classification are standard marketing frameworks
+
+These books are worth reading in full. This toolkit is a companion to them, not a substitute.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Frameworks are credited to their authors: positioning components from April Dunford’s *Obviously Awesome*, and the price sensitivity meter from Peter van Westendorp.
+MIT. See [LICENSE](LICENSE).

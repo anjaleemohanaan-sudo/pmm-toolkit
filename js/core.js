@@ -54,6 +54,13 @@
     );
   }
 
+  // Three ways to frame a market category (April Dunford, "Obviously Awesome").
+  const CATEGORY_STYLES = [
+    { id: 'headtohead', name: 'Head-to-head', when: 'Win in an existing category that buyers already understand.', fit: 'Best when you can credibly beat the leader on the things the category is judged on.' },
+    { id: 'subcategory', name: 'Big fish, small pond', when: 'Own a sub-segment of an existing category.', fit: 'Best when a specific group of buyers is poorly served by the category leader.' },
+    { id: 'newgame', name: 'Create a new game', when: 'Define a new category.', fit: 'Powerful but slow and expensive: you must teach the market why the category should exist.' },
+  ];
+
   function positioningMarkdown(p) {
     return [
       `# Positioning: ${p.product || 'Untitled product'}`,
@@ -76,6 +83,7 @@
       '',
       '## 5. Market category',
       p.category || '_(not filled in)_',
+      ...(CATEGORY_STYLES.find((c) => c.id === p.categoryStyle) ? ['', `Category strategy: **${CATEGORY_STYLES.find((c) => c.id === p.categoryStyle).name}**. ${CATEGORY_STYLES.find((c) => c.id === p.categoryStyle).when}`] : []),
       '',
       '## Relevant trend (optional)',
       p.trend || '_(none)_',
@@ -166,6 +174,16 @@
       '|---|---|---|---|---|',
     ];
     plan.forEach((t) => out.push(`| ${l.done && l.done[t.id] ? '✅' : '⬜'} | ${t.when} | ${t.date} | ${t.owner} | ${mdCell(t.task)} |`));
+    const ready = (l.readiness || []).filter((r) => r.team);
+    if (ready.length) {
+      out.push('', '## Team readiness', '', '| Team | Owner | What they are delivering | Status | Blockers |', '|---|---|---|---|---|');
+      ready.forEach((r) => out.push(`| ${mdCell(r.team)} | ${mdCell(r.owner)} | ${mdCell(r.assets)} | ${r.status || ''} | ${mdCell(r.blockers)} |`));
+    }
+    const promos = (l.promos || []).filter((x) => x.channel).sort((a, b) => String(a.date + a.time).localeCompare(String(b.date + b.time)));
+    if (promos.length) {
+      out.push('', '## Social and PR schedule', '', '| Date | Time | Channel | Owner | Copy | Creative | Status |', '|---|---|---|---|---|---|---|');
+      promos.forEach((x) => out.push(`| ${x.date || ''} | ${x.time || ''} | ${mdCell(x.channel)} | ${mdCell(x.owner)} | ${x.copy ? '✅' : '⬜'} | ${x.creative ? '✅' : '⬜'} | ${x.status || ''} |`));
+    }
     return out.join('\n') + '\n';
   }
 
@@ -409,6 +427,7 @@
         value: 'See which clients and projects make money while there is still time to act\nStop scope creep from quietly eating margin',
         customers: 'Digital agencies with 20–200 people that bill by the hour or on retainer',
         category: 'Project profitability platform for agencies',
+        categoryStyle: 'subcategory',
         trend: 'Clients are pushing agencies towards fixed fees, so overruns now come straight out of margin.',
       },
       messaging: {
@@ -429,6 +448,18 @@
         date: addDays(base, 60),
         answers: { revenue: true, segment: false, competitive: true, breadth: true, story: false, enablement: true },
         done: {},
+        readiness: [
+          { team: 'Website', owner: 'Jordan', assets: 'Launch page, pricing page update', status: 'On track', blockers: '' },
+          { team: 'Product', owner: 'Priya', assets: 'Forecasting feature, in-app announcement', status: 'At risk', blockers: 'Alert emails still in QA' },
+          { team: 'Sales enablement', owner: 'Sam', assets: 'Pitch update, demo script, battlecard', status: 'Ready', blockers: '' },
+          { team: 'Legal', owner: 'Aoife', assets: 'Terms update for the paid add-on', status: 'Not started', blockers: 'Waiting on final pricing page copy' },
+        ],
+        promos: [
+          { date: addDays(base, 60), time: '09:00', channel: 'LinkedIn (company page)', owner: 'Social', copy: true, creative: true, status: 'Scheduled' },
+          { date: addDays(base, 60), time: '10:00', channel: 'Press release', owner: 'Comms', copy: true, creative: false, status: 'Drafting' },
+          { date: addDays(base, 61), time: '12:00', channel: 'Founder LinkedIn post', owner: 'CEO / PMM', copy: false, creative: false, status: 'Not started' },
+          { date: addDays(base, 67), time: '15:00', channel: 'Launch webinar', owner: 'PMM', copy: true, creative: true, status: 'Scheduled' },
+        ],
       },
       battlecard: {
         competitor: 'Plannr (a fictional general work-management app)',
@@ -471,7 +502,7 @@
 
   return {
     lines, joinList, round, num, addDays, smartLc,
-    positioningStatement, positioningMarkdown,
+    CATEGORY_STYLES, positioningStatement, positioningMarkdown,
     messagingMarkdown,
     TIER_QUESTIONS, TIER_INFO, LAUNCH_TASKS, launchTier, launchPlan, launchMarkdown,
     battlecardMarkdown,
