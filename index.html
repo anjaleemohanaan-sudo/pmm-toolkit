@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMM Toolkit: positioning, launches, pricing and more</title>
+  <meta name="description" content="A free, browser-based toolkit for product marketers: positioning canvas, messaging house, launch tiering, battlecards, ICP scoring, Van Westendorp pricing and SaaS metrics.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div>
+          <strong>PMM Toolkit</strong>
+          <small>Strategy to launch, in one place</small>
+        </div>
+      </div>
+      <nav id="nav" aria-label="Tools"></nav>
+      <div class="side-foot">
+        <button type="button" data-act="export-json">Save all (JSON)</button>
+        <button type="button" data-act="import-json">Load JSON</button>
+        <button type="button" data-act="reset" class="quiet">Reset to example</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+        <p class="privacy">Everything stays in your browser. Nothing is sent anywhere unless you use “Draft with Claude”.</p>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

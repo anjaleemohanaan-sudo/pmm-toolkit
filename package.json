@@ -1,0 +1,11 @@
+{
+  "name": "pmm-toolkit",
+  "version": "1.0.0",
+  "description": "Free, browser-based toolkit for product marketers: positioning, messaging, launch planning, battlecards, ICP scoring, pricing research and SaaS metrics.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
