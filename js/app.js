@@ -90,7 +90,7 @@
   // Some inputs also label other parts of the form, so re-render once typing is finished.
   document.addEventListener('change', (e) => {
     const p = e.target.dataset.bind || '';
-    if (/^icp\.criteria\.\d+\.name$|^competitors\.(competitors\.\d+\.name|xLabel|yLabel)$|^positioning\.product$/.test(p)) rerender();
+    if (/^brandPlan\.tasks\.\d+\.(quarter|status)$|^icp\.criteria\.\d+\.name$|^competitors\.(competitors\.\d+\.name|xLabel|yLabel)$|^positioning\.product$/.test(p)) rerender();
   });
 
   const listOf = (el) => getPath(UI.S, el.dataset.list);
@@ -148,6 +148,12 @@
     reset() {
       if (!confirm('Replace everything with the worked example? Save a JSON copy first if you want to keep your work.')) return;
       UI.S = UI.example(); UI.save(); render(); toast('Reset to the example');
+    },
+    'add-starter'() {
+      const add = P.starterTasks(UI.S.brandPlan.tasks);
+      if (!add.length) return toast('All starter tasks are already in your plan');
+      UI.S.brandPlan.tasks.push(...add);
+      UI.save(); rerender(); toast(`Added ${add.length} starter tasks to the Backlog`);
     },
     'ai-draft'() { aiDraft(); },
   };

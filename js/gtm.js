@@ -474,12 +474,109 @@
     };
   }
 
+  // ======================================================= Brand marketing plan
+  const BRAND_AREAS = [
+    { id: 'strategy', name: 'Strategy & foundations', tasks: ['Refresh the brand platform: purpose, mission, values, personality, promise', 'Align the brand story with product positioning', 'Run audience perception research against competitors', 'Define brand architecture: company, products, sub-brands'] },
+    { id: 'identity', name: 'Identity & guidelines', tasks: ['Update visual identity: logo, colour, type, imagery', 'Write verbal identity: voice, tone, word list, boilerplate', 'Publish brand guidelines and refresh the asset library', 'Brief and manage design agency or freelancers'] },
+    { id: 'campaigns', name: 'Campaigns & content', tasks: ['Plan and run a brand awareness campaign', 'Publish a flagship research report or point-of-view piece', 'Set the brand voice and consistency for social channels', 'Choose sponsorships, events and partnerships that fit the brand'] },
+    { id: 'governance', name: 'Consistency & governance', tasks: ['Set up a review and approval process for brand materials', 'Audit every touchpoint for consistency', 'Train teams on the brand guidelines', 'Protect trademarks, domains and social handles with Legal'] },
+    { id: 'reputation', name: 'Reputation & PR', tasks: ['Plan press, analyst relations and awards with Comms', 'Build founder and executive visibility', 'Monitor sentiment and reviews', 'Write a brand crisis plan'] },
+    { id: 'employer', name: 'Employer & internal brand', tasks: ['Refresh the careers site and recruiting content with HR', 'Launch an employee advocacy programme', 'Make sure every employee can explain what we do and why it matters'] },
+    { id: 'measure', name: 'Measurement', tasks: ['Set a brand-health baseline: awareness, consideration, share of voice', 'Track branded search, direct traffic, NPS and sentiment monthly', 'Connect brand work to pipeline and win rates', 'Report brand health to leadership each quarter'] },
+  ];
+  const PLAN_QUARTERS = ['Backlog', 'Q1', 'Q2', 'Q3', 'Q4'];
+  const PLAN_STATUS = ['Not started', 'In progress', 'Done', 'Blocked'];
+  const PLAN_PRIORITY = ['High', 'Medium', 'Low'];
+
+  function starterTasks(existing) {
+    const have = new Set((existing || []).map((t) => String(t.task).trim().toLowerCase()));
+    return BRAND_AREAS.flatMap((a) => a.tasks.filter((t) => !have.has(t.toLowerCase()))
+      .map((t) => ({ area: a.id, task: t, owner: '', quarter: 'Backlog', status: 'Not started', priority: 'Medium' })));
+  }
+
+  // Metric status against a straight-line path from baseline (start of year) to target (end of Q4).
+  function metricStatus(m) {
+    const qs = ['q1', 'q2', 'q3', 'q4'];
+    const isSet = (v) => v !== '' && v != null && Number.isFinite(num(v));
+    let k = 0;
+    qs.forEach((q, i) => { if (isSet(m[q])) k = i + 1; });
+    const base = num(m.baseline), target = num(m.target);
+    if (!k || !Number.isFinite(base) || !Number.isFinite(target)) return { quarter: k, latest: NaN, status: 'No data', progress: NaN };
+    const latest = num(m[qs[k - 1]]);
+    const expected = base + ((target - base) * k) / 4;
+    const progress = target === base ? 1 : (latest - base) / (target - base);
+    const ratio = expected === base ? 1 : (latest - base) / (expected - base);
+    const status = ratio >= 1 ? 'On track' : ratio >= 0.5 ? 'Behind' : 'Off track';
+    return { quarter: k, latest, expected, progress, status };
+  }
+
+  function brandPlanSummary(bp) {
+    const tasks = bp.tasks || [];
+    return BRAND_AREAS.map((a) => {
+      const t = tasks.filter((x) => x.area === a.id);
+      return { id: a.id, name: a.name, total: t.length, done: t.filter((x) => x.status === 'Done').length, planned: t.filter((x) => x.quarter && x.quarter !== 'Backlog').length };
+    });
+  }
+
+  function brandPlanMarkdown(bp) {
+    const area = (id) => (BRAND_AREAS.find((a) => a.id === id) || {}).name || id;
+    const fmt = (v) => (v === '' || v == null ? '—' : v);
+    const out = [`# Brand marketing plan ${bp.year || ''}`.trim(), '', bp.owner ? `Owner: ${bp.owner}` : '', '', '## Brand health scorecard', '',
+      '| Metric | Baseline | Q1 | Q2 | Q3 | Q4 | Target | Status |', '|---|---|---|---|---|---|---|---|'];
+    (bp.metrics || []).forEach((m) => {
+      const s = metricStatus(m);
+      out.push(`| ${cell(m.name)}${m.unit ? ` (${cell(m.unit)})` : ''} | ${fmt(m.baseline)} | ${fmt(m.q1)} | ${fmt(m.q2)} | ${fmt(m.q3)} | ${fmt(m.q4)} | ${fmt(m.target)} | ${s.status} |`);
+    });
+    out.push('', '## Plan by quarter');
+    PLAN_QUARTERS.slice(1).concat('Backlog').forEach((q) => {
+      const t = (bp.tasks || []).filter((x) => (x.quarter || 'Backlog') === q);
+      if (!t.length) return;
+      out.push('', `### ${q}`, '', '| Area | Task | Owner | Priority | Status |', '|---|---|---|---|---|');
+      t.forEach((x) => out.push(`| ${area(x.area)} | ${cell(x.task)} | ${cell(x.owner)} | ${x.priority || ''} | ${x.status || ''} |`));
+    });
+    out.push('', '## Coverage by area', '', '| Area | Tasks | Scheduled | Done |', '|---|---|---|---|');
+    brandPlanSummary(bp).forEach((a) => out.push(`| ${a.name} | ${a.total} | ${a.planned} | ${a.done} |`));
+    return out.join('\n') + '\n';
+  }
+
+  function brandPlanExample(year) {
+    const T = (area, task, owner, quarter, status, priority = 'Medium') => ({ area, task, owner, quarter, status, priority });
+    return {
+      year: String(year), owner: 'Brand marketing',
+      metrics: [
+        { name: 'Aided awareness in target segment', unit: '%', baseline: 12, target: 25, q1: 14, q2: 18, q3: '', q4: '' },
+        { name: 'Branded search', unit: 'per month', baseline: 900, target: 1600, q1: 980, q2: 1100, q3: '', q4: '' },
+        { name: 'Share of voice vs top 3 rivals', unit: '%', baseline: 8, target: 15, q1: 9, q2: 9, q3: '', q4: '' },
+        { name: 'Direct website traffic', unit: 'per month', baseline: 4000, target: 6000, q1: 4500, q2: 5100, q3: '', q4: '' },
+        { name: 'NPS', unit: '', baseline: 32, target: 40, q1: 34, q2: 33, q3: '', q4: '' },
+        { name: 'Average review rating', unit: 'out of 5', baseline: 4.3, target: 4.6, q1: 4.4, q2: 4.5, q3: '', q4: '' },
+      ],
+      tasks: [
+        T('strategy', 'Run audience perception research against competitors', 'Brand lead', 'Q1', 'Done', 'High'),
+        T('strategy', 'Align the brand story with product positioning', 'Brand + PMM', 'Q1', 'Done', 'High'),
+        T('identity', 'Write verbal identity: voice, tone, word list, boilerplate', 'Content lead', 'Q1', 'Done'),
+        T('identity', 'Publish brand guidelines and refresh the asset library', 'Design', 'Q2', 'In progress', 'High'),
+        T('measure', 'Set a brand-health baseline: awareness, consideration, share of voice', 'Brand lead', 'Q1', 'Done', 'High'),
+        T('campaigns', 'Publish a flagship research report: the agency margin benchmark', 'Content lead', 'Q2', 'In progress', 'High'),
+        T('campaigns', 'Plan and run a brand awareness campaign: “Know your margin”', 'Brand lead', 'Q3', 'Not started', 'High'),
+        T('governance', 'Set up a review and approval process for brand materials', 'Brand lead', 'Q2', 'Blocked', 'Medium'),
+        T('governance', 'Train teams on the brand guidelines', 'Brand lead', 'Q3', 'Not started'),
+        T('reputation', 'Build founder and executive visibility', 'Comms', 'Q2', 'In progress'),
+        T('reputation', 'Write a brand crisis plan', 'Comms', 'Q4', 'Not started', 'Low'),
+        T('employer', 'Refresh the careers site and recruiting content with HR', 'People + Design', 'Q3', 'Not started'),
+        T('measure', 'Report brand health to leadership each quarter', 'Brand lead', 'Q4', 'Not started'),
+        T('campaigns', 'Choose sponsorships, events and partnerships that fit the brand', '', 'Backlog', 'Not started', 'Low'),
+      ],
+    };
+  }
+
   // ============================================================ Example data
   function exampleExtra(today) {
     const base = today || new Date().toISOString().slice(0, 10);
     const year = +base.slice(0, 4) + 1;
     return {
       brand: brandExample(),
+      brandPlan: brandPlanExample(year),
       beachhead: {
         weights: { pain: 5, wtp: 4, growth: 3, access: 4, expand: 3, proof: 3 },
         segments: [
@@ -657,6 +754,7 @@
     READINESS_STATUS, productUpdateEmail, countdownEmail, commsMarkdown,
     salesPlanMarkdown,
     BRAND_STATUS, BRAND_SECTIONS, BRAND_ITEMS, brandProgress, contrastRatio, contrastGrade, brandMarkdown,
+    BRAND_AREAS, PLAN_QUARTERS, PLAN_STATUS, PLAN_PRIORITY, starterTasks, metricStatus, brandPlanSummary, brandPlanMarkdown,
     exampleExtra,
   };
 });

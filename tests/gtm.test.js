@@ -102,3 +102,25 @@ test('brand progress ignores N/A items', () => {
   assert.match(ex, /^# Brand checklist: Tallyboard/);
   assert.doesNotMatch(ex, /undefined|NaN/);
 });
+
+test('brand metric status follows a straight line to target', () => {
+  const m = { baseline: 10, target: 30 };
+  assert.equal(P.metricStatus({ ...m }).status, 'No data');
+  assert.equal(P.metricStatus({ ...m, q1: 15 }).status, 'On track'); // expected 15
+  assert.equal(P.metricStatus({ ...m, q1: 16, q2: 16 }).status, 'Behind'); // expected 20; 6/10 of the way
+  assert.equal(P.metricStatus({ ...m, q1: 11, q2: 12 }).status, 'Off track');
+  // lower is better: churn from 5% to 3%
+  assert.equal(P.metricStatus({ baseline: 5, target: 3, q1: 4.4 }).status, 'On track');
+  assert.equal(P.metricStatus({ baseline: 5, target: 3, q1: 5.2 }).status, 'Off track');
+  assert.equal(Math.round(P.metricStatus({ ...m, q2: 20 }).progress * 100), 50);
+});
+
+test('starter tasks skip ones already planned', () => {
+  const all = P.starterTasks([]);
+  assert.equal(all.length, P.BRAND_AREAS.reduce((s, a) => s + a.tasks.length, 0));
+  const some = P.starterTasks([{ task: P.BRAND_AREAS[0].tasks[0] }]);
+  assert.equal(some.length, all.length - 1);
+  const md = P.brandPlanMarkdown(state().brandPlan);
+  assert.match(md, /^# Brand marketing plan/);
+  assert.doesNotMatch(md, /undefined|NaN/);
+});
